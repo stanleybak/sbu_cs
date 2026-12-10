@@ -1,0 +1,22 @@
+html { color-scheme: light dark; }
+body.pa-gate { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; background: #f4f4f2; color: #222; }
+.pa-gate main { width: min(22rem, 100% - 2rem); padding: 1rem; }
+.pa-gate h1 { font-size: 1.25rem; font-weight: 600; margin: 0 0 1rem; }
+.pa-gate label { display: block; font-size: .875rem; margin-bottom: .25rem; }
+.pa-row { display: flex; gap: .5rem; }
+.pa-gate input { flex: 1; min-width: 0; font: inherit; padding: .5rem .6rem; border: 1px solid #888; border-radius: 4px; background: #fff; color: inherit; }
+.pa-gate button { font: inherit; padding: .5rem .9rem; border: 1px solid #333; border-radius: 4px; background: #333; color: #fff; cursor: pointer; }
+.pa-gate button:disabled, .pa-gate input:disabled { opacity: .6; cursor: default; }
+.pa-gate :focus-visible { outline: 2px solid #2a6fdb; outline-offset: 2px; }
+.pa-progress { height: 6px; margin-top: .75rem; border-radius: 3px; background: #d6d6d2; overflow: hidden; }
+#pa-bar { height: 100%; width: 0; background: #2a6fdb; transition: width .05s linear; }
+#pa-error { margin: .75rem 0 0; color: #b3261e; font-size: .9375rem; }
+[hidden] { display: none !important; }
+@media (prefers-color-scheme: dark) {
+  body.pa-gate { background: #18181a; color: #e6e6e6; }
+  .pa-gate input { background: #26262a; border-color: #777; }
+  .pa-gate button { background: #e6e6e6; color: #18181a; border-color: #e6e6e6; }
+  .pa-progress { background: #3a3a40; }
+  #pa-bar { background: #7fb0ff; }
+  #pa-error { color: #ff8a80; }
+}

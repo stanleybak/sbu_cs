@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Private archive</title>
+<link rel="icon" href="data:,">
+</head>
+<body>
+<p id="m">Redirecting.</p>
+<script>
+/* Find the folder of the archive (the nearest parent that holds manifest.json) and go to its index.html, keeping the hash. */
+(async function () {
+  var parts = location.pathname.split('/'); parts.pop();
+  while (parts.length) {
+    var root = parts.join('/') + '/';
+    try {
+      var r = await fetch(root + 'manifest.json', { cache: 'no-cache' });
+      if (r.ok && (await r.json()).kdf) {
+        var rest = location.pathname.slice(root.length);
+        location.replace(root + 'index.html' + (location.hash || (/\.html?$/.test(rest) ? '#/' + rest : '')));
+        return;
+      }
+    } catch (e) { /* try the parent folder */ }
+    parts.pop();
+  }
+  document.getElementById('m').textContent = 'Not found.';
+})();
+</script>
+</body>
+</html>
